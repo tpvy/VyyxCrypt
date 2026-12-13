@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>CyberChef Offline Shell — VyyxCrypt</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f5f8;
+      --card: #ffffff;
+      --text: #14171f;
+      --muted: #636b78;
+      --border: #dcdfe6;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --badge-bg: #fef3c7;
+      --badge-fg: #92400e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1117;
+        --card: #1a1d26;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #2e3444;
+        --accent: #3b82f6;
+        --accent-soft: rgba(59, 130, 246, 0.18);
+        --badge-bg: #451a03;
+        --badge-fg: #fcd34d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .banner {
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .banner strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .ops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    button.soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .recipe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .recipe-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .recipe-item input {
+      width: 90px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      resize: vertical;
+    }
+    .footer {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      padding: 6px 4px 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <strong>Chế độ hiện tại: Bản gọn tích hợp (Built-in Offline Shell &lt; 25 KB)</strong>
+    100% Offline trong WKWebView · Bạn có thể bấm nút <em>"Import CyberChef.html"</em> trên thanh công cụ ứng dụng để nạp bản CyberChef đơn file đầy đủ (~40 MB) từ tệp máy.
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span>1. Thêm bước vào Recipe (Offline Bake)</span>
+      <button onclick="clearRecipe()">Xóa Recipe</button>
+    </div>
+    <div class="ops-bar" id="opsPalette"></div>
+    <div class="recipe-list" id="recipeList"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span>2. Input</span>
+      <span id="inLen">0 bytes</span>
+    </div>
+    <textarea id="inputArea" placeholder="Nhập hoặc bấm 'Đẩy Input từ Native' trên thanh công cụ..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span>3. Output (Auto-Bake)</span>
+      <span id="outLen">0 bytes</span>
+    </div>
+    <textarea id="outputArea" readonly placeholder="Kết quả Auto-Bake..."></textarea>
+  </div>
+
+  <div class="footer">
+    CyberChef is Crown Copyright 2016–2026 (GCHQ) &amp; licensed under Apache-2.0.<br/>
+    VyyxCrypt Offline Recipe Shell · Xem toàn văn LICENSE &amp; NOTICE trong nút Bản quyền ở góc trên.
+  </div>
+
+  <script>
+    const OPS = [
+      { id: "from_b64", label: "From Base64", hasArg: false },
+      { id: "to_b64", label: "To Base64", hasArg: false },
+      { id: "from_hex", label: "From Hex", hasArg: false },
+      { id: "to_hex", label: "To Hex", hasArg: false },
+      { id: "url_dec", label: "URL Decode", hasArg: false },
+      { id: "url_enc", label: "URL Encode", hasArg: false },
+      { id: "rot13", label: "ROT13", hasArg: false },
+      { id: "rot47", label: "ROT47", hasArg: false },
+      { id: "atbash", label: "Atbash", hasArg: false },
+      { id: "caesar", label: "Caesar Shift", hasArg: true, argLabel: "shift", defaultArg: "3" },
+      { id: "xor_utf8", label: "XOR (UTF-8 key)", hasArg: true, argLabel: "key", defaultArg: "secret" },
+      { id: "reverse", label: "Reverse", hasArg: false },
+      { id: "json_pretty", label: "JSON Beautify", hasArg: false }
+    ];
+
+    let recipe = [{ id: "from_b64", arg: "" }];
+
+    function utf8ToBytes(str) {
+      return new TextEncoder().encode(str);
+    }
+    function bytesToUtf8(bytes) {
+      return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+    }
+
+    function applyStep(bytes, step) {
+      const str = bytesToUtf8(bytes);
+      switch (step.id) {
+        case "from_b64": {
+          const clean = str.trim().replace(/-/g, "+").replace(/_/g, "/");
+          const pad = clean.length % 4 === 0 ? clean : clean + "=".repeat(4 - (clean.length % 4));
+          const bin = atob(pad);
+          const out = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+          return out;
+        }
+        case "to_b64": {
+          let bin = "";
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return utf8ToBytes(btoa(bin));
+        }
+        case "from_hex": {
+          const clean = str.replace(/[^0-9a-fA-F]/g, "");
+          if (clean.length % 2 !== 0) throw new Error("Hex length must be even");
+          const out = new Uint8Array(clean.length / 2);
+          for (let i = 0; i < clean.length; i += 2) {
+            out[i / 2] = parseInt(clean.substring(i, i + 2), 16);
+          }
+          return out;
+        }
+        case "to_hex": {
+          const hex = Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join("");
+          return utf8ToBytes(hex);
+        }
+        case "url_dec":
+          return utf8ToBytes(decodeURIComponent(str.replace(/\+/g, " ")));
+        case "url_enc":
+          return utf8ToBytes(encodeURIComponent(str));
+        case "rot13":
+          return utf8ToBytes(str.replace(/[a-zA-Z]/g, c => {
+            const base = c <= "Z" ? 65 : 97;
+            return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base);
+          }));
+        case "rot47":
+          return utf8ToBytes(str.replace(/[!-~]/g, c => {
+            return String.fromCharCode(33 + ((c.charCodeAt(0) - 33 + 47) % 94));
+          }));
+        case "atbash":
+          return utf8ToBytes(str.replace(/[a-zA-Z]/g, c => {
+            const base = c <= "Z" ? 65 : 97;
+            return String.fromCharCode(base + (25 - (c.charCodeAt(0) - base)));
+          }));
+        case "caesar": {
+          const shift = ((parseInt(step.arg || "3", 10) % 26) + 26) % 26;
+          return utf8ToBytes(str.replace(/[a-zA-Z]/g, c => {
+            const base = c <= "Z" ? 65 : 97;
+            return String.fromCharCode(((c.charCodeAt(0) - base + shift) % 26) + base);
+          }));
+        }
+        case "xor_utf8": {
+          const key = utf8ToBytes(step.arg || "secret");
+          if (key.length === 0) return bytes;
+          const out = new Uint8Array(bytes.length);
+          for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
+          return out;
+        }
+        case "reverse":
+          return utf8ToBytes(Array.from(str).reverse().join(""));
+        case "json_pretty":
+          return utf8ToBytes(JSON.stringify(JSON.parse(str), null, 2));
+        default:
+          return bytes;
+      }
+    }
+
+    function bake() {
+      const inputStr = document.getElementById("inputArea").value;
+      const inBytes = utf8ToBytes(inputStr);
+      document.getElementById("inLen").textContent = inBytes.length + " bytes";
+      if (inBytes.length === 0) {
+        document.getElementById("outputArea").value = "";
+        document.getElementById("outLen").textContent = "0 bytes";
+        return;
+      }
+      try {
+        let cur = inBytes;
+        for (const step of recipe) {
+          cur = applyStep(cur, step);
+        }
+        document.getElementById("outputArea").value = bytesToUtf8(cur);
+        document.getElementById("outLen").textContent = cur.length + " bytes";
+      } catch (err) {
+        document.getElementById("outputArea").value = "Lỗi Bake: " + (err && err.message ? err.message : String(err));
+        document.getElementById("outLen").textContent = "error";
+      }
+    }
+
+    function renderPalette() {
+      const el = document.getElementById("opsPalette");
+      el.innerHTML = "";
+      OPS.forEach(op => {
+        const btn = document.createElement("button");
+        btn.className = "soft";
+        btn.textContent = "+ " + op.label;
+        btn.onclick = () => {
+          recipe.push({ id: op.id, arg: op.defaultArg || "" });
+          renderRecipe();
+          bake();
+        };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderRecipe() {
+      const el = document.getElementById("recipeList");
+      el.innerHTML = "";
+      if (recipe.length === 0) {
+        el.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:4px 0;">Chưa có bước nào (Output = Input).</div>';
+        return;
+      }
+      recipe.forEach((step, idx) => {
+        const meta = OPS.find(o => o.id === step.id) || { label: step.id, hasArg: false };
+        const row = document.createElement("div");
+        row.className = "recipe-item";
+        const left = document.createElement("div");
+        left.innerHTML = "<strong>#" + (idx + 1) + "</strong> " + meta.label;
+        row.appendChild(left);
+
+        const right = document.createElement("div");
+        right.style.display = "flex";
+        right.style.alignItems = "center";
+        right.style.gap = "6px";
+
+        if (meta.hasArg) {
+          const inp = document.createElement("input");
+          inp.value = step.arg || "";
+          inp.placeholder = meta.argLabel || "param";
+          inp.oninput = (e) => {
+            recipe[idx].arg = e.target.value;
+            bake();
+          };
+          right.appendChild(inp);
+        }
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "✕";
+        delBtn.onclick = () => {
+          recipe.splice(idx, 1);
+          renderRecipe();
+          bake();
+        };
+        right.appendChild(delBtn);
+        row.appendChild(right);
+        el.appendChild(row);
+      });
+    }
+
+    function clearRecipe() {
+      recipe = [];
+      renderRecipe();
+      bake();
+    }
+
+    window.vxcSetInput = function(text) {
+      const area = document.getElementById("inputArea");
+      if (area) {
+        area.value = text || "";
+        bake();
+      }
+    };
+
+    window.vxcGetOutput = function() {
+      const area = document.getElementById("outputArea");
+      return area ? area.value : "";
+    };
+
+    document.getElementById("inputArea").addEventListener("input", bake);
+    renderPalette();
+    renderRecipe();
+
+    // Check URL hash #input=<base64> for deep-link compatibility with official CyberChef
+    if (window.location.hash && window.location.hash.includes("input=")) {
+      try {
+        const params = new URLSearchParams(window.location.hash.substring(1));
+        const b64 = params.get("input");
+        if (b64) {
+          const norm = b64.replace(/-/g, "+").replace(/_/g, "/");
+          const pad = norm.length % 4 === 0 ? norm : norm + "=".repeat(4 - (norm.length % 4));
+          const bin = atob(pad);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          window.vxcSetInput(bytesToUtf8(bytes));
+        }
+      } catch (_) {}
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+CyberChef — The Cyber Swiss Army Knife
+Copyright Crown Copyright 2016–2026 (GCHQ — Government Communications Headquarters)
+
+This product includes or interoperates with software developed by GCHQ (CyberChef):
+  - Project repository: https://github.com/gchq/CyberChef
+  - Primary author: n1474335 [n1474335@gmail.com] and contributors
+  - Licence: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+  - Copyright: Crown Copyright (https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/)
+
+Notice of Bundling & Modification in VyyxCrypt (`vyyxcrypt` v2.0):
+  1. `web-cyberchef/index.html` ships a lightweight, 100% offline CyberChef-compatible Recipe Workbench Shell (< 250 KB) designed for lazy `WKWebView` loading on mobile/desktop without inflating the native application binary by ~40 MB.
+  2. Users may optionally import an official single-file `CyberChef.html` release build directly into the application's local `Application Support/web-cyberchef/` sandbox directory for offline execution.
+  3. Full Apache License 2.0 terms (`LICENSE`) and this attribution notice (`NOTICE`) are preserved in the repository and accessible directly inside the application UI.
