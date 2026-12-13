@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "vic-1.1.1",
+      "name": "Vic-1.1.1",
+      "version": "1.1.1",
+      "size": "78.3 KB",
+      "size_bytes": 80226,
+      "url": "./packs/vic-1.1.1.vxc",
+      "sha256": "db4be53da9a9765203b6497434df72c59d49a31359e0931f7b1344ef7a450730",
+      "desc_vi": "Mô hình GBDT + N-gram ngoại tuyến phân loại codec Nhóm B mơ hồ, lọc nhánh rác trung gian cho Deep Decode và chấm độ đọc được văn bản VI/EN.",
+      "desc_en": "Offline GBDT + N-gram model for Group B codec disambiguation, Deep Decode intermediate junk pruning, and VI/EN readability scoring."
+    }
+  ],
+  "plugins": [
+    {
+      "id": "deep-decoder",
+      "version": "1.0.0",
+      "size": "74.0 KB",
+      "size_bytes": 75783,
+      "entry": "./plugins/deep-decoder.js",
+      "sha256": "a136febdfb0257ca38cdf30e2331ad3d2ea4e23d5b15059a79b244d97837fc73",
+      "tab_id": "deep-decoder",
+      "tab_label": "DeepDecoder",
+      "name_vi": "DeepDecoder (LLM Agent)",
+      "name_en": "DeepDecoder (LLM Agent)",
+      "desc_vi": "Agent LLM Tool Calling xác minh qua WASM, hỗ trợ Make It Right và xuất báo cáo Markdown / PDF.",
+      "desc_en": "WASM-verified LLM Tool Calling agent with Make It Right pre-scan and Markdown / PDF report export."
+    },
+    {
+      "id": "exif-forensics",
+      "version": "1.0.0",
+      "size": "24.8 KB",
+      "size_bytes": 25389,
+      "entry": "./plugins/exif-forensics.js",
+      "sha256": "b89e6ae0eac1ab1afb9c7fa31a9ddc1fb864610f3da9d135d8c1929e013bdf9e",
+      "tab_id": "exif",
+      "tab_label": "EXIF",
+      "name_vi": "EXIF & Media Forensics",
+      "name_en": "EXIF & Media Forensics",
+      "desc_vi": "Đọc JPEG EXIF/GPS/COM/XMP, PNG tEXt/iTXt/zTXt và dữ liệu ẩn nối sau EOF (FF D9 / IEND) 100% offline.",
+      "desc_en": "Inspect JPEG EXIF/GPS/COM/XMP, PNG tEXt/iTXt/zTXt, and trailing EOF data (FF D9 / IEND) 100% offline."
+    }
+  ]
+}

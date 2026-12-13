@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VyyxCrypt</title>
+  <link rel="icon" type="image/jpeg" href="./favicon.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="about-wordmark"><span class="brand-vyyx">Vyyx</span><span class="brand-crypt">Crypt</span></span>
+        <a id="topbarRepoLink" href="https://github.com/tpvy/VyyxCrypt/" target="_blank" rel="noopener noreferrer" class="brand-repo-link" aria-label="GitHub Repository" title="GitHub: tpvy/VyyxCrypt">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="nav-shell" id="navShell">
+        <div class="tab-scroll-wrap" id="tabScrollWrap">
+          <button type="button" id="tabScrollLeftBtn" class="tab-scroll-btn" aria-label="Scroll tabs left" hidden>&lt;</button>
+          <nav id="mainTabBar" class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="auto" id="navTab-auto">Auto</button>
+            <button type="button" class="tab-btn" data-tab="codec" id="navTab-codec">Codec</button>
+            <button type="button" class="tab-btn" data-tab="recipe" id="navTab-recipe">Recipe</button>
+            <button type="button" class="tab-btn" data-tab="hidden" id="navTab-hidden">Hidden Keys</button>
+            <button type="button" class="tab-btn" data-tab="ai" id="navTab-ai">AI</button>
+            <button type="button" class="tab-btn" data-tab="packs" id="navTab-packs">Packs</button>
+            <button type="button" class="tab-btn" data-tab="about" id="navTab-about" data-i18n="navAbout">About</button>
+          </nav>
+          <button type="button" id="tabScrollRightBtn" class="tab-scroll-btn" aria-label="Scroll tabs right" hidden>&gt;</button>
+        </div>
+        <button type="button" id="openNavConfigBtn" class="nav-gear-btn" aria-label="Customize Navigation">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="2.8"></circle>
+            <path d="M16.2 12.2a1.3 1.3 0 0 0 .26 1.43l.05.05a1.55 1.55 0 1 1-2.2 2.2l-.05-.05a1.3 1.3 0 0 0-1.43-.26 1.3 1.3 0 0 0-.78 1.19v.14a1.55 1.55 0 1 1-3.1 0v-.08a1.3 1.3 0 0 0-.84-1.19 1.3 1.3 0 0 0-1.43.26l-.05.05a1.55 1.55 0 1 1-2.2-2.2l.05-.05a1.3 1.3 0 0 0 .26-1.43 1.3 1.3 0 0 0-1.19-.78h-.14a1.55 1.55 0 1 1 0-3.1h.08a1.3 1.3 0 0 0 1.19-.84 1.3 1.3 0 0 0-.26-1.43l-.05-.05a1.55 1.55 0 1 1 2.2-2.2l.05.05a1.3 1.3 0 0 0 1.43.26h.06a1.3 1.3 0 0 0 .78-1.19v-.14a1.55 1.55 0 1 1 3.1 0v.08a1.3 1.3 0 0 0 .78 1.19 1.3 1.3 0 0 0 1.43-.26l.05-.05a1.55 1.55 0 1 1 2.2 2.2l-.05.05a1.3 1.3 0 0 0-.26 1.43v.06a1.3 1.3 0 0 0 1.19.78h.14a1.55 1.55 0 1 1 0 3.1h-.08a1.3 1.3 0 0 0-1.19.78z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="status-pills">
+        <span id="wasmStatusPill" class="pill"><span class="geo-dot warn"></span><span id="wasmStatusText">WASM...</span></span>
+        <button type="button" id="topSyncBtn" class="btn btn-xs sync-toggle-btn active">
+          <span class="geo-sq sync-ind"></span>
+          <span>Sync</span>
+        </button>
+        <button type="button" class="info-btn" data-info="sync" aria-label="Sync info">i</button>
+        <span id="scorerStatusPill" class="pill"><span class="geo-sq"></span><span id="scorerStatusText">heuristic_v1</span></span>
+        <button type="button" id="openSettingsBtn" class="btn btn-xs" data-i18n="settings">Cài đặt</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="tab-auto" class="tab-pane active">
+      <div class="split-grid">
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-sq accent"></span>
+                <span>Input</span>
+                <div class="seg-group" id="autoScanModeGroup">
+                  <button type="button" id="autoModePureBtn" class="btn btn-xs active" data-scan-mode="pure" data-i18n="modePure">Thuần</button>
+                  <button type="button" id="autoModeScanBtn" class="btn btn-xs" data-scan-mode="scan" data-i18n="modeScan">Tìm</button>
+                </div>
+                <button type="button" class="info-btn" data-info="scanMode" aria-label="Mode info">i</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="autoHiddenLampBtn" class="btn btn-xs hidden-lamp-btn" aria-expanded="false">
+                  <span class="lamp-dot"></span>
+                  <span id="autoHiddenLampText">0 ẩn</span>
+                </button>
+                <button type="button" id="autoPasteBtn" class="btn btn-xs" data-i18n="paste">Dán</button>
+                <button type="button" id="autoClearBtn" class="btn btn-xs danger" data-i18n="clear">Xóa</button>
+              </div>
+            </div>
+
+            <textarea id="autoInput" spellcheck="false" data-i18n-placeholder="inputPlaceholder" placeholder="Nhập hoặc dán dữ liệu..."></textarea>
+
+            <div id="autoXrayDrawer" class="xray-drawer" hidden>
+              <div class="xray-drawer-head">
+                <div class="xray-head-left">
+                  <span class="geo-dot accent"></span>
+                  <span>X-ray</span>
+                  <button type="button" class="info-btn" data-info="xray" aria-label="X-ray info">i</button>
+                  <div id="autoXrayStats" class="xray-stats-inline"></div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" id="autoXraySanitizeBtn" class="btn btn-xs" data-i18n="sanitizeBtn">Lọc sạch</button>
+                  <button type="button" id="autoXrayExtractBtn" class="btn btn-xs primary" data-i18n="extractHiddenBtn">Tách mã ẩn</button>
+                </div>
+              </div>
+              <div id="autoXrayBox" class="full-preview-box xray-box"></div>
+            </div>
+
+            <div class="meta-strip">
+              <span id="autoByteStat">0 B</span>
+              <span id="autoElapsedStat">0.00 ms</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-dot accent"></span>
+                <span>Target Aim</span>
+                <span id="targetPatternBadge" class="pill mono target-count-badge" hidden>0</span>
+                <button type="button" class="info-btn" data-info="target" aria-label="Target Aim info">i</button>
+              </div>
+              <div class="btn-row" id="targetChipBar">
+                <button type="button" class="chip mono" data-target-syntax="\n" aria-label="New line">\n</button>
+                <button type="button" class="chip mono" data-target-syntax="{*}" aria-label="Wildcard block">{*}</button>
+                <button type="button" class="chip mono" data-target-syntax="*" aria-label="Wildcard match">*</button>
+                <button type="button" class="chip mono" data-target-syntax="?" aria-label="Single char wildcard">?</button>
+              </div>
+            </div>
+
+            <div class="target-aim-row">
+              <textarea id="targetPatternInput" class="target-aim-ta" rows="1" spellcheck="false" data-i18n-placeholder="targetPlaceholder" placeholder="Mẫu đích (mỗi dòng 1 mẫu)..."></textarea>
+              <div class="target-aim-actions">
+                <button type="button" id="targetCaseBtn" class="btn btn-xs" title="Case-sensitive">Aa</button>
+                <button type="button" id="targetClearBtn" class="btn btn-xs danger" data-i18n="clear">Xóa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div id="rankMatchCard" class="rank-match-card" hidden>
+            <div id="rankMatchHeader" class="rank-match-header" role="button" tabindex="0">
+              <span id="rankMatchCount" class="rank-count">0</span>
+              <span id="rankMatchTopDot" class="stab-dot"></span>
+              <span id="rankMatchTopText" class="rank-top-text"></span>
+              <span id="rankMatchTopRaw" class="badge-raw" hidden>raw</span>
+              <span id="rankMatchTopPct" class="rank-pct">0.0%</span>
+              <button type="button" id="rankMatchTopCopy" class="btn btn-xs primary">Copy</button>
+              <button type="button" class="info-btn rank-info-btn" data-info="rank" aria-label="Rank Match info">i</button>
+              <span id="rankMatchToggleInd" class="geo-toggle"></span>
+            </div>
+            <div id="rankMatchBody" class="rank-match-body" hidden></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-sq"></span>
+                <span data-i18n="results">Kết quả</span>
+                <span id="autoResultCount" class="pill mono">0</span>
+                <div class="seg-group" id="autoSpeedGroup">
+                  <button type="button" id="autoSpeedFastBtn" class="btn btn-xs active" data-speed="fast">Fast</button>
+                  <button type="button" id="autoSpeedDeepBtn" class="btn btn-xs" data-speed="deep">Deep</button>
+                </div>
+                <button type="button" class="info-btn" data-info="deepMode" aria-label="Deep Decode info">i</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="autoDeepPluginBtn" class="btn btn-xs primary" hidden>⚡ DeepDecoder</button>
+                <button type="button" id="copyTop1Btn" class="btn btn-xs primary" data-i18n="copyTop1">Copy Top-1</button>
+              </div>
+            </div>
+
+            <div id="autoFastToolbar" class="toolbar-strip">
+              <div class="depth-group">
+                <span class="strip-label">Depth</span>
+                <button type="button" class="btn btn-xs depth-btn" data-depth="1">1</button>
+                <button type="button" class="btn btn-xs depth-btn" data-depth="2">2</button>
+                <button type="button" class="btn btn-xs depth-btn" data-depth="3">3</button>
+                <button type="button" class="btn btn-xs depth-btn" data-depth="4">4</button>
+                <button type="button" class="btn btn-xs depth-btn active" data-depth="5">5</button>
+                <button type="button" class="btn btn-xs depth-btn" data-depth="8">8</button>
+                <button type="button" class="btn btn-xs depth-btn" data-depth="10">10</button>
+                <button type="button" id="depthCustomBtn" class="btn btn-xs" data-i18n="custom">Tùy chỉnh</button>
+                <input type="number" id="depthCustomInput" class="depth-custom-input" min="1" max="32" value="12" hidden aria-label="Custom depth" />
+              </div>
+
+              <div class="btn-row">
+                <div class="seg-group">
+                  <button type="button" id="viewModeListBtn" class="btn btn-xs active">List</button>
+                  <button type="button" id="viewModeTreeBtn" class="btn btn-xs">Tree</button>
+                </div>
+                <button type="button" id="hideZeroBtn" class="btn btn-xs" data-i18n="hideZero">Ẩn 0%</button>
+                <button type="button" class="info-btn" data-info="hidezero" aria-label="Hide zero info">i</button>
+                <button type="button" id="sortKeyBtn" class="btn btn-xs">Sort: %</button>
+                <button type="button" id="sortDirBtn" class="btn btn-xs" data-i18n="desc">Giảm</button>
+              </div>
+            </div>
+
+            <div id="autoDeepToolbar" class="toolbar-strip deep-toolbar" hidden>
+              <div class="deep-cfg-group">
+                <label class="deep-field" for="deepBeamInput">
+                  <span data-i18n="deepBeams">Số cây</span>
+                  <input type="number" id="deepBeamInput" class="deep-num-input" min="5" max="64" value="20" />
+                </label>
+                <label class="deep-field" for="deepDepthSelect">
+                  <span data-i18n="deepLayers">Số tầng</span>
+                  <select id="deepDepthSelect" class="deep-select">
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6" selected>6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                  </select>
+                </label>
+                <button type="button" id="deepRunBtn" class="btn btn-xs primary" data-i18n="runDeepSession">Chạy Deep</button>
+                <button type="button" id="deepStopBtn" class="btn btn-xs danger" data-i18n="stopDeepSession" disabled>Dừng</button>
+              </div>
+
+              <div class="deep-right-group">
+                <button type="button" id="deepTogglePrunedBtn" class="btn btn-xs" data-i18n="showPruned">Nhánh cắt</button>
+                <button type="button" id="deepVicStatusChip" class="chip vic-status-chip"></button>
+              </div>
+            </div>
+
+            <div id="autoResultsContainer" class="results-list"></div>
+
+            <div id="autoDeepContainer" class="deep-results-wrap" hidden>
+              <div id="deepTerminalsPanel" class="deep-terminals-panel">
+                <div class="deep-term-head">
+                  <div class="panel-title">
+                    <span class="stab-dot green"></span>
+                    <span data-i18n="foundTerminals">Đích đã tìm thấy</span>
+                    <span id="deepTerminalCount" class="pill mono">0</span>
+                  </div>
+                  <span id="deepRunStatusBadge" class="pill mono" hidden></span>
+                </div>
+                <div id="deepTerminalsList" class="results-list"></div>
+              </div>
+
+              <div id="deepLayersList" class="deep-layers-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-codec" class="tab-pane">
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="geo-sq accent"></span>
+              <span id="codecTabTitle">Codec (61)</span>
+              <button type="button" class="info-btn" data-info="stego" aria-label="Codec info">i</button>
+            </div>
+            <div class="seg-group">
+              <button type="button" id="codecModeEncodeBtn" class="btn btn-xs active">Encode</button>
+              <button type="button" id="codecModeDecodeBtn" class="btn btn-xs">Decode</button>
+            </div>
+          </div>
+
+          <input type="text" id="codecSearchInput" spellcheck="false" data-i18n-placeholder="filterCodec" placeholder="Lọc codec..." />
+
+          <div class="chip-row scroll-x" id="codecCategoryBar">
+            <button type="button" id="codecCatAllBtn" class="btn btn-xs active" data-cat="all">Tất cả (61)</button>
+            <button type="button" class="btn btn-xs" data-cat="base">Base (17)</button>
+            <button type="button" class="btn btn-xs" data-cat="text">Text (14)</button>
+            <button type="button" class="btn btn-xs" data-cat="classic">Classic (16)</button>
+            <button type="button" class="btn btn-xs" data-cat="structured">Struct (10)</button>
+            <button type="button" id="codecCatStegoBtn" class="btn btn-xs" data-cat="stego">Stego (4)</button>
+          </div>
+
+          <div id="codecGrid" class="codec-grid"></div>
+          <div id="codecParamBox" class="param-box" hidden></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="geo-dot accent"></span>
+              <span id="activeCodecBadge" class="mono">base64 · Encode</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="codecPasteBtn" class="btn btn-xs" data-i18n="paste">Dán</button>
+              <button type="button" id="codecClearBtn" class="btn btn-xs danger" data-i18n="clear">Xóa</button>
+              <button type="button" id="codecSwapBtn" class="btn btn-xs" data-i18n="swap">Đảo</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="codecInput">Input</label>
+            <textarea id="codecInput" spellcheck="false" data-i18n-placeholder="inputPlaceholder" placeholder="Nhập hoặc dán dữ liệu..."></textarea>
+          </div>
+
+          <div class="form-row mt-sm">
+            <div class="row-between">
+              <label for="codecOutput">Output</label>
+              <button type="button" id="codecCopyBtn" class="btn btn-xs primary">Copy (0 B)</button>
+            </div>
+            <textarea id="codecOutput" readonly spellcheck="false" placeholder="Output..."></textarea>
+          </div>
+
+          <div id="codecInvisibleBanner" class="meta-strip stego-strip">
+            <span id="codecInvisibleStat">0 ẩn · 0 B</span>
+            <span id="codecCodepointPreview" class="accent-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-recipe" class="tab-pane">
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="geo-sq accent"></span>
+              <span>Recipe</span>
+              <button type="button" class="info-btn" data-info="recipe" aria-label="Recipe info">i</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="openCyberChefBtn" class="btn btn-xs">CyberChef</button>
+              <button type="button" id="recipeClearStepsBtn" class="btn btn-xs danger" data-i18n="clearPipeline">Xóa chuỗi</button>
+            </div>
+          </div>
+
+          <input type="text" id="recipeFilterInput" spellcheck="false" data-i18n-placeholder="filterStep" placeholder="Lọc bước..." />
+          <div id="recipeQuickChips" class="chip-row recipe-chips-box"></div>
+
+          <div class="section-subhead">Pipeline</div>
+          <div id="recipePipelineList" class="pipeline-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="geo-dot accent"></span>
+              <span>Input & Output</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="recipePasteBtn" class="btn btn-xs" data-i18n="paste">Dán</button>
+              <button type="button" id="recipeClearBtn" class="btn btn-xs danger" data-i18n="clear">Xóa</button>
+              <button type="button" id="recipeCopyFinalBtn" class="btn btn-xs primary" data-i18n="copyFinal">Copy cuối</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <textarea id="recipeInput" class="compact-ta" spellcheck="false" data-i18n-placeholder="inputPlaceholder" placeholder="Nhập hoặc dán dữ liệu..."></textarea>
+          </div>
+
+          <div class="section-subhead" data-i18n="steps">Các bước</div>
+          <div id="recipeStepsOutput" class="results-list"></div>
+        </div>
+      </div>
+
+      <div id="cyberchefModal" class="panel mt-md" hidden>
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="geo-sq accent"></span>
+            <span>CyberChef Offline</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="pushToCyberChefBtn" class="btn btn-xs primary" data-i18n="pushInput">Đẩy Input</button>
+            <button type="button" id="toggleLicenseBtn" class="btn btn-xs">LICENSE</button>
+            <button type="button" id="closeCyberChefBtn" class="btn btn-xs danger" data-i18n="close">Đóng</button>
+          </div>
+        </div>
+        <div id="cyberchefLicenseBox" class="full-preview-box" hidden></div>
+        <iframe id="cyberchefFrame" title="CyberChef Offline" class="cyberchef-frame"></iframe>
+      </div>
+    </section>
+
+    <section id="tab-hidden" class="tab-pane">
+      <div class="split-grid">
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-sq accent"></span>
+                <span data-i18n="hiddenTabTitle">Hidden Keys</span>
+                <button type="button" class="info-btn" data-info="hiddenTab" aria-label="Hidden Keys info">i</button>
+              </div>
+              <div class="seg-group" id="hiddenModeGroup">
+                <button type="button" id="hiddenModeEncodeBtn" class="btn btn-xs active" data-hidden-mode="encode">Encode</button>
+                <button type="button" id="hiddenModeDecodeBtn" class="btn btn-xs" data-hidden-mode="decode">Decode</button>
+                <button type="button" id="hiddenModeXrayBtn" class="btn btn-xs" data-hidden-mode="xray" data-i18n="hiddenModeXray">Quét &amp; X-ray</button>
+              </div>
+            </div>
+
+            <div id="hiddenTechSection" class="hidden-controls">
+              <div class="chip-row scroll-x" id="hiddenTechBar">
+                <button type="button" class="btn btn-xs" data-hidden-tech="unicode_tags">Unicode Tags</button>
+                <button type="button" class="btn btn-xs" data-hidden-tech="variation_selectors">Variation Selectors</button>
+                <button type="button" class="btn btn-xs" data-hidden-tech="zero_width">Zero-Width</button>
+                <button type="button" class="btn btn-xs active" data-hidden-tech="sneaky_bits">Sneaky Bits</button>
+              </div>
+              <div id="hiddenSubOpts" class="hidden-sub-opts" hidden></div>
+            </div>
+
+            <div class="form-row mt-sm">
+              <div class="row-between">
+                <label for="hiddenInput" id="hiddenInputLabel" data-i18n="hiddenPayloadLabel">Payload</label>
+                <div class="btn-row">
+                  <button type="button" id="hiddenPasteBtn" class="btn btn-xs" data-i18n="paste">Dán</button>
+                  <button type="button" id="hiddenClearBtn" class="btn btn-xs danger" data-i18n="clear">Xóa</button>
+                </div>
+              </div>
+              <textarea id="hiddenInput" spellcheck="false" data-i18n-placeholder="inputPlaceholder" placeholder="Nhập hoặc dán dữ liệu..."></textarea>
+            </div>
+
+            <div id="hiddenCarrierSection" class="form-row mt-sm">
+              <div class="row-between">
+                <label for="hiddenCarrierInput" data-i18n="hiddenCarrierLabel">Văn bản vỏ bọc (tùy chọn)</label>
+                <div class="btn-row" id="hiddenPosBar">
+                  <button type="button" class="btn btn-xs active" data-hidden-pos="end" data-i18n="invPosEnd">Cuối</button>
+                  <button type="button" class="btn btn-xs" data-hidden-pos="start" data-i18n="invPosStart">Đầu</button>
+                  <button type="button" class="btn btn-xs" data-hidden-pos="after_first" data-i18n="invPosAfterFirst">Sau ký tự đầu</button>
+                  <button type="button" class="btn btn-xs" data-hidden-pos="spread" data-i18n="invPosSpread">Rải đều</button>
+                </div>
+              </div>
+              <input type="text" id="hiddenCarrierInput" spellcheck="false" data-i18n-placeholder="carrierPlaceholder" placeholder="Văn bản bọc ngoài..." />
+            </div>
+
+            <div class="meta-strip">
+              <span id="hiddenInputStat">0 ẩn · 0 B</span>
+              <span id="hiddenActiveBadge" class="mono accent-text">sneaky_bits · Encode</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-dot accent"></span>
+                <span id="hiddenResultTitle" data-i18n="results">Kết quả</span>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="hiddenCopyBtn" class="btn btn-xs primary" data-i18n="copy">Copy</button>
+                <button type="button" id="hiddenSanitizeBtn" class="btn btn-xs" data-i18n="sanitizeBtn">Lọc sạch</button>
+                <button type="button" id="hiddenSendAutoBtn" class="btn btn-xs" data-i18n="sendToAutoPure">→ Auto (Thuần)</button>
+              </div>
+            </div>
+
+            <div id="hiddenErrorBox" class="hidden-error-box" hidden></div>
+
+            <div id="hiddenOutputWrap" class="form-row">
+              <textarea id="hiddenOutput" readonly spellcheck="false" placeholder="Output..."></textarea>
+              <div id="hiddenOutputBanner" class="meta-strip stego-strip">
+                <span id="hiddenOutputStat">0 ẩn · 0 B</span>
+                <span id="hiddenCodepointPreview" class="accent-text"></span>
+              </div>
+            </div>
+
+            <div id="hiddenXrayWrap" class="hidden-xray-wrap mt-sm" hidden>
+              <div id="hiddenXrayStats" class="xray-stats-row"></div>
+              <div id="hiddenXrayBox" class="full-preview-box xray-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-ai" class="tab-pane">
+      <div class="split-grid">
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-sq accent"></span>
+                <span id="aiVicHeaderName">Vic-1.1.1</span>
+                <span id="aiVicSizeBadge" class="pill mono">~78 KB</span>
+                <button type="button" class="info-btn" data-info="aiModel" aria-label="Vic-1.1.1 info">i</button>
+              </div>
+              <span id="aiVicStatusPill" class="pill mono">Chưa tải</span>
+            </div>
+
+            <div id="aiVicCardBody" class="ai-vic-body"></div>
+            <input type="file" id="aiLocalVxcInput" accept=".vxc" hidden />
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-dot accent"></span>
+                <span data-i18n="aiReviewTitle">Soi đối chiếu</span>
+                <button type="button" class="info-btn" data-info="aiCompare" aria-label="Compare info">i</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="aiReviewFromAutoBtn" class="btn btn-xs" data-i18n="fromAuto">Từ Auto</button>
+                <button type="button" id="aiRunCompareBtn" class="btn btn-xs primary" data-i18n="runCompare">Soi đối chiếu</button>
+              </div>
+            </div>
+
+            <textarea id="aiReviewInput" class="compact-ta" spellcheck="false" data-i18n-placeholder="inputPlaceholder" placeholder="Nhập hoặc dán dữ liệu..."></textarea>
+            <div id="aiCompareResults" class="ai-compare-wrap mt-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-packs" class="tab-pane">
+      <div class="split-grid">
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-sq accent"></span>
+                <span>Plugins</span>
+                <button type="button" class="info-btn" data-info="plugins" aria-label="Plugins info">i</button>
+              </div>
+              <div class="btn-row">
+                <span id="pluginLastCheckBadge" class="pill mono" hidden></span>
+                <button type="button" id="checkPluginUpdatesBtn" class="btn btn-xs" data-i18n="checkUpdates">Kiểm tra cập nhật</button>
+              </div>
+            </div>
+
+            <div class="server-url-row">
+              <input type="text" id="manifestUrlInput" spellcheck="false" value="./plugins/manifest.json" aria-label="Manifest URL" />
+              <button type="button" id="applyManifestUrlBtn" class="btn btn-xs primary" data-i18n="applyUrl">Nạp</button>
+              <button type="button" id="resetManifestUrlBtn" class="btn btn-xs" data-i18n="resetUrl">Mặc định</button>
+            </div>
+
+            <div id="pluginStoreList" class="plugin-store-list mt-sm"></div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-sq accent"></span>
+                <span>Model Packs (.vxc)</span>
+                <button type="button" class="info-btn" data-info="packs" aria-label="Packs info">i</button>
+              </div>
+              <span id="packActiveBadge" class="pill mono">heuristic_v1</span>
+            </div>
+
+            <div id="serverModelList" class="plugin-store-list"></div>
+
+            <div id="packDropzone" class="dropzone mt-md">
+              <div class="geo-sq accent drop-sq"></div>
+              <div class="drop-title" data-i18n="dropPack">Chọn hoặc kéo thả file .vxc</div>
+              <input type="file" id="packFileInput" accept=".vxc" hidden />
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-dot"></span>
+                <span>PackRegistry</span>
+              </div>
+            </div>
+            <div id="packStatusOutput" class="full-preview-box pack-log">heuristic_v1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-about" class="tab-pane">
+      <div class="about-container">
+        <div class="panel about-panel">
+          <div class="about-hero">
+            <div class="about-brand">
+              <span class="about-wordmark"><span class="brand-vyyx">Vyyx</span><span class="brand-crypt">Crypt</span></span>
+              <span id="aboutVersionBadge" class="pill mono">v2.0</span>
+            </div>
+            <div class="about-desc-row">
+              <span class="about-desc" data-i18n="aboutDesc">Tự động phân tích &amp; giải mã đa tầng.</span>
+            </div>
+          </div>
+
+          <div class="about-stats-grid">
+            <div class="about-stat-card">
+              <div class="stat-top">
+                <span class="geo-sq accent"></span>
+                <span class="stat-val">100% Offline</span>
+              </div>
+              <span class="stat-lbl" data-i18n="statOffline">Chạy hoàn toàn tại trình duyệt</span>
+            </div>
+            <div class="about-stat-card">
+              <div class="stat-top">
+                <span class="geo-sq accent"></span>
+                <span class="stat-val">Pure Rust + WASM</span>
+              </div>
+              <span class="stat-lbl" data-i18n="statRust">Hiệu năng cao, 0 unsafe</span>
+            </div>
+            <div class="about-stat-card">
+              <div class="stat-top">
+                <span class="geo-sq accent"></span>
+                <span class="stat-val">61 Codecs</span>
+              </div>
+              <span class="stat-lbl" data-i18n="statCodecs">Base, Classic, Text, Struct, Stego</span>
+            </div>
+            <div class="about-stat-card">
+              <div class="stat-top">
+                <span class="geo-sq accent"></span>
+                <span class="stat-val">Zero Telemetry</span>
+              </div>
+              <span class="stat-lbl" data-i18n="statTelemetry">Không lưu vết hay gửi dữ liệu</span>
+            </div>
+          </div>
+
+          <div class="about-links-stack">
+            <a id="aboutRepoLink" href="https://github.com/tpvy/VyyxCrypt/" target="_blank" rel="noopener noreferrer" class="about-link-card">
+              <div class="link-card-left">
+                <span class="geo-sq accent"></span>
+                <div class="link-card-text">
+                  <span class="link-card-title" data-i18n="linkRepoTitle">GitHub Repository</span>
+                  <span class="link-card-sub" data-i18n="linkRepoSub">github.com/tpvy/VyyxCrypt</span>
+                </div>
+              </div>
+              <span class="link-card-arrow">↗</span>
+            </a>
+
+            <a id="aboutBioLink" href="https://phuongvy.xyz" target="_blank" rel="noopener noreferrer" class="about-link-card">
+              <div class="link-card-left">
+                <span class="geo-sq accent"></span>
+                <div class="link-card-text">
+                  <span class="link-card-title" data-i18n="linkBioTitle">About me (mybio)</span>
+                  <span class="link-card-sub" data-i18n="linkBioSub">phuongvy.xyz</span>
+                </div>
+              </div>
+              <span class="link-card-arrow">↗</span>
+            </a>
+
+            <a id="aboutFeedbackLink" href="https://phuongvy.xyz/question/" target="_blank" rel="noopener noreferrer" class="about-link-card">
+              <div class="link-card-left">
+                <span class="geo-sq accent"></span>
+                <div class="link-card-text">
+                  <span class="link-card-title" data-i18n="linkFeedbackTitle">Send Feedback</span>
+                  <span class="link-card-sub" data-i18n="linkFeedbackSub">phuongvy.xyz/question</span>
+                </div>
+              </div>
+              <span class="link-card-arrow">↗</span>
+            </a>
+
+            <button type="button" id="aboutDiscordBtn" class="about-link-card is-button">
+              <div class="link-card-left">
+                <span class="geo-sq accent"></span>
+                <div class="link-card-text">
+                  <span class="link-card-title">Discord</span>
+                  <span id="aboutDiscordSub" class="link-card-sub" data-i18n="linkDiscordSub">fangwei281 · Copy</span>
+                </div>
+              </div>
+              <span id="aboutDiscordBadge" class="pill mono link-card-pill">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel donate-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="geo-sq accent"></span>
+              <span data-i18n="donateTitle">Ủng hộ dự án</span>
+            </div>
+            <div class="seg-group" id="donateTabBar" role="tablist" aria-label="Donate method">
+              <button type="button" id="donateTabPaypalBtn" class="btn btn-xs active" role="tab" aria-selected="true" aria-controls="donatePanePaypal" tabindex="0" data-donate-tab="paypal" data-i18n="donateTabPaypal">PayPal</button>
+              <button type="button" id="donateTabVnBankBtn" class="btn btn-xs" role="tab" aria-selected="false" aria-controls="donatePaneVnBank" tabindex="-1" data-donate-tab="vnbank" data-i18n="donateTabVnBank">VN Banking</button>
+            </div>
+          </div>
+
+          <div class="donate-body">
+            <div id="donatePanePaypal" class="donate-pane" role="tabpanel" aria-labelledby="donateTabPaypalBtn">
+              <div class="qr-frame-wrap">
+                <div class="qr-white-card">
+                  <img id="paypalQrImg" src="./paypal-qr.svg" alt="PayPal QR" class="qr-img" />
+                </div>
+              </div>
+              <a id="aboutPaypalLink" href="https://paypal.me/PhVy3667" target="_blank" rel="noopener noreferrer" class="about-link-card">
+                <div class="link-card-left">
+                  <span class="geo-sq accent"></span>
+                  <div class="link-card-text">
+                    <span class="link-card-title" data-i18n="linkPaypalTitle">PayPal</span>
+                    <span class="link-card-sub" data-i18n="linkPaypalSub">paypal.me/PhVy3667</span>
+                  </div>
+                </div>
+                <span class="link-card-arrow">↗</span>
+              </a>
+            </div>
+
+            <div id="donatePaneVnBank" class="donate-pane" role="tabpanel" aria-labelledby="donateTabVnBankBtn" hidden>
+              <div class="qr-frame-wrap">
+                <div class="qr-white-card">
+                  <img id="donateQrImg" src="./assets/donate-qr.png" alt="VN Banking QR" class="qr-img" />
+                  <div id="donateQrFallback" class="qr-fallback" hidden>
+                    <svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="100" height="100" fill="#FFFFFF"/>
+                      <rect x="10" y="10" width="26" height="26" rx="3" fill="#0B0B0C"/>
+                      <rect x="14" y="14" width="18" height="18" fill="#FFFFFF"/>
+                      <rect x="18" y="18" width="10" height="10" fill="#FF9000"/>
+                      <rect x="64" y="10" width="26" height="26" rx="3" fill="#0B0B0C"/>
+                      <rect x="68" y="14" width="18" height="18" fill="#FFFFFF"/>
+                      <rect x="72" y="18" width="10" height="10" fill="#FF9000"/>
+                      <rect x="10" y="64" width="26" height="26" rx="3" fill="#0B0B0C"/>
+                      <rect x="14" y="68" width="18" height="18" fill="#FFFFFF"/>
+                      <rect x="18" y="72" width="10" height="10" fill="#FF9000"/>
+                      <rect x="42" y="42" width="16" height="16" fill="#0B0B0C"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div id="donateInfoList" class="donate-info-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-deep-decoder" class="tab-pane">
+      <div id="deepDecoderRoot"></div>
+    </section>
+
+    <section id="tab-exif" class="tab-pane">
+      <div class="split-grid">
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-sq accent"></span>
+                <span>EXIF / Metadata</span>
+                <button type="button" class="info-btn" data-info="exif" aria-label="EXIF info">i</button>
+              </div>
+              <button type="button" id="exifClearBtn" class="btn btn-xs danger" data-i18n="clear">Xóa</button>
+            </div>
+
+            <div id="exifDropzone" class="dropzone">
+              <div class="geo-sq accent drop-sq"></div>
+              <div class="drop-title" data-i18n="dropImage">Chọn hoặc kéo thả ảnh (JPEG / PNG / GIF / WebP)</div>
+              <input type="file" id="exifFileInput" accept="image/*" hidden />
+            </div>
+
+            <div class="target-aim-row mt-md">
+              <input type="text" id="exifUrlInput" spellcheck="false" data-i18n-placeholder="exifUrlPlaceholder" placeholder="URL ảnh..." />
+              <button type="button" id="exifFetchBtn" class="btn btn-xs primary" data-i18n="fetchUrl">Tải URL</button>
+            </div>
+
+            <div id="exifNoticeBox" class="meta-strip stego-strip mt-sm" hidden></div>
+
+            <div id="exifBasicStrip" class="meta-strip mt-sm" hidden>
+              <span id="exifBasicFormat" class="mono bold"></span>
+              <span id="exifBasicDims" class="mono"></span>
+              <span id="exifBasicSize" class="mono"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="geo-sq"></span>
+                <span data-i18n="exifFieldsTitle">Trường Metadata &amp; EOF</span>
+                <span id="exifFieldCount" class="pill mono">0</span>
+              </div>
+            </div>
+            <div id="exifFieldsList" class="results-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="navConfigBackdrop" class="modal-backdrop" hidden>
+    <div id="navConfigModal" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="navConfigTitle">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="geo-sq accent"></span>
+          <span id="navConfigTitle" data-i18n="navConfigTitle">Thanh điều hướng</span>
+        </div>
+        <button type="button" id="closeNavConfigBtn" class="btn btn-xs danger" data-i18n="close">Đóng</button>
+      </div>
+
+      <div id="navConfigList" class="nav-config-list"></div>
+
+      <div class="settings-footer mt-sm">
+        <button type="button" id="resetNavConfigBtn" class="btn btn-xs" data-i18n="resetScale">Đặt lại mặc định</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsBackdrop" class="modal-backdrop" hidden>
+    <div id="settingsModal" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="geo-sq accent"></span>
+          <span id="settingsTitle" data-i18n="settings">Cài đặt</span>
+        </div>
+        <button type="button" id="closeSettingsBtn" class="btn btn-xs danger" data-i18n="close">Đóng</button>
+      </div>
+
+      <div class="settings-list">
+        <div class="settings-row">
+          <span class="settings-label" data-i18n="language">Ngôn ngữ</span>
+          <div class="seg-group">
+            <button type="button" class="btn btn-xs lang-btn active" data-lang="vi">Tiếng Việt</button>
+            <button type="button" class="btn btn-xs lang-btn" data-lang="en">English</button>
+          </div>
+        </div>
+
+        <div class="settings-row col">
+          <div class="row-between">
+            <span class="settings-label" data-i18n="btnScale">Tỉ lệ nút</span>
+            <span id="btnScaleVal" class="pill mono">100%</span>
+          </div>
+          <input type="range" id="btnScaleRange" class="scale-slider" min="85" max="135" step="5" value="100" />
+        </div>
+
+        <div class="settings-row col">
+          <div class="row-between">
+            <span class="settings-label" data-i18n="fontScale">Tỉ lệ chữ</span>
+            <span id="fontScaleVal" class="pill mono">100%</span>
+          </div>
+          <input type="range" id="fontScaleRange" class="scale-slider" min="85" max="135" step="5" value="100" />
+        </div>
+
+        <div class="settings-footer">
+          <button type="button" id="resetSettingsBtn" class="btn btn-xs" data-i18n="resetScale">Đặt lại mặc định</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoPopover" class="info-popover" role="tooltip" hidden></div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

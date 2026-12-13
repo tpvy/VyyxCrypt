@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "elapsed_ms": 0.0,
+  "truncated": false,
+  "active_ranker": "recipe",
+  "active_scorer": "recipe",
+  "tree": [
+    {
+      "id": "step_1",
+      "depth": 1,
+      "op": "base64",
+      "detect_conf": 1.0,
+      "output_conf": 0.24209797,
+      "final_conf": 0.24209797,
+      "explain": [
+        "valid_utf8",
+        "low_lang_fit=0.24",
+        "entropy=4.16"
+      ],
+      "kind": "utf8",
+      "byte_len": 32,
+      "preview": "Uryyb, illkpelcg tbyqra svkgher!",
+      "payload_b64": "VXJ5eWIsIGlsbGtwZWxjZyB0YnlxcmEgc3ZrZ2hlciE=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "step_2",
+      "depth": 2,
+      "op": "rot13",
+      "detect_conf": 1.0,
+      "output_conf": 0.86239135,
+      "final_conf": 0.86239135,
+      "explain": [
+        "valid_utf8",
+        "lang_en",
+        "en_bigram=0.17",
+        "entropy=4.16"
+      ],
+      "kind": "utf8",
+      "byte_len": 32,
+      "preview": "Hello, vyyxcrypt golden fixture!",
+      "payload_b64": "SGVsbG8sIHZ5eXhjcnlwdCBnb2xkZW4gZml4dHVyZSE=",
+      "payload_truncated": false,
+      "children": []
+    }
+  ]
+}

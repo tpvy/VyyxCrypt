@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "elapsed_ms": 0.0,
+  "truncated": false,
+  "active_ranker": "heuristic_v1",
+  "active_scorer": "heuristic_v1",
+  "tree": [
+    {
+      "id": "node_base64",
+      "depth": 1,
+      "op": "base64",
+      "detect_conf": 0.92,
+      "output_conf": 0.94960004,
+      "final_conf": 0.94960004,
+      "explain": [
+        "len%4==0",
+        "b64_ratio=1.00",
+        "padding=1",
+        "valid_utf8",
+        "vietnamese_text",
+        "vi_syl=1.00"
+      ],
+      "kind": "utf8",
+      "byte_len": 68,
+      "preview": "Xin chào Việt Nam! Mã hóa dữ liệu hai chiều chuẩn xác.",
+      "payload_b64": "WGluIGNow6BvIFZp4buHdCBOYW0hIE3DoyBow7NhIGThu68gbGnhu4d1IGhhaSBjaGnhu4F1IGNodeG6qW4geMOhYy4=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_plain",
+      "depth": 1,
+      "op": "plain",
+      "detect_conf": 0.65,
+      "output_conf": 0.129,
+      "final_conf": 0.129,
+      "explain": [
+        "identity_candidate",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 92,
+      "preview": "WGluIGNow6BvIFZp4buHdCBOYW0hIE3DoyBow7NhIGThu68gbGnhu4d1IGhhaSBjaGnhu4F1IGNodeG6qW4geMOhYy4=",
+      "payload_b64": "V0dsdUlHTm93NkJ2SUZacDRidUhkQ0JPWVcwaElFM0RveUJvdzdOaElHVGh1NjhnYkduaHU0ZDFJR2hoYVNCamFHbmh1NEYxSUdOb2RlRzZxVzRnZU1PaFl5ND0=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_rot13",
+      "depth": 1,
+      "op": "rot13",
+      "detect_conf": 0.76,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "alpha_ratio=0.84",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 92,
+      "preview": "JTyhVTAbj6OiVSMc4ohUqPOBLJ0uVR3QblObj7AuVTGuh68toTauh4q1VTuunFOwnTauh4S1VTAbqrT6dJ4trZBuLl4=",
+      "payload_b64": "SlR5aFZUQWJqNk9pVlNNYzRvaFVxUE9CTEowdVZSM1FibE9iajdBdVZUR3VoNjh0b1RhdWg0cTFWVHV1bkZPd25UYXVoNFMxVlRBYnFyVDZkSjR0clpCdUxsND0=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_atbash",
+      "depth": 1,
+      "op": "atbash",
+      "detect_conf": 0.75,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "alpha_ratio=0.84",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 92,
+      "preview": "DTofRTMld6YeRUAk4yfSwXYLBD0sRV3WlbYld7MsRTGsf68tyTmsf4w1RTsszHYqzTmsf4U1RTMlwvT6jD4tvNLsBb4=",
+      "payload_b64": "RFRvZlJUTWxkNlllUlVBazR5ZlN3WFlMQkQwc1JWM1dsYllsZDdNc1JUR3NmNjh0eVRtc2Y0dzFSVHNzekhZcXpUbXNmNFUxUlRNbHd2VDZqRDR0dk5Mc0JiND0=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_base85",
+      "depth": 1,
+      "op": "base85",
+      "detect_conf": 0.72,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "rfc1924_b85_charset",
+        "sym_ratio=0.01",
+        "raw_binary"
+      ],
+      "kind": "binary",
+      "byte_len": 73,
+      "preview": "64 2b c6 11 32 a5 68 c5 24 51 d7 80 9e d8 11 dd 79 c9 e8 a0 63 95 59 bb 09 d4 f7 35 9d b2 39 a1 ...",
+      "payload_b64": "ZCvGETKlaMUkUdeAntgR3XnJ6KBjlVm7CdT3NZ2yOaE4moQ2EvrBQZoOhaMDxwNdcQpQWDOYRpwutya1nQPO66L3UJJFWRaHDw==",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_xor_1byte_0",
+      "depth": 1,
+      "op": "xor_1byte",
+      "op_params": {
+        "key": 7,
+        "key_hex": "0x07"
+      },
+      "detect_conf": 0.7,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "spaceless_xor_candidate",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 92,
+      "preview": "P@krN@Ihp1EqNA]w3erOcDEH^P7oNB4Ch~Ehp0IoN@Sor1?`e@ior3c6N@oofTEmf@ior3A6N@Ihcb@1vP3`bJHo^~3:",
+      "payload_b64": "UEBrck5ASWhwMUVxTkFddzNlck9jREVIXlA3b05CNENofkVocDBJb05AU29yMT9gZUBpb3IzYzZOQG9vZlRFbWZAaW9yM0E2TkBJaGNiQDF2UDNgYkpIb15+Mzo=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_xor_1byte_1",
+      "depth": 1,
+      "op": "xor_1byte",
+      "op_params": {
+        "key": 1,
+        "key_hex": "0x01"
+      },
+      "detect_conf": 0.7,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "spaceless_xor_candidate",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 92,
+      "preview": "VFmtHFOnv7CwHG[q5ctIeBCNXV1iHD2EnxCnv6OiHFUit79fcFoit5e0HFii`RCk`Foit5G0HFOnedF7pV5fdLNiXx5<",
+      "payload_b64": "VkZtdEhGT252N0N3SEdbcTVjdEllQkNOWFYxaUhEMkVueENudjZPaUhGVWl0NzlmY0ZvaXQ1ZTBIRmlpYFJDa2BGb2l0NUcwSEZPbmVkRjdwVjVmZExOaVh4NTw=",
+      "payload_truncated": false,
+      "children": []
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "elapsed_ms": 0.0,
+  "truncated": false,
+  "active_ranker": "heuristic_v1",
+  "active_scorer": "heuristic_v1",
+  "tree": [
+    {
+      "id": "node_base64",
+      "depth": 1,
+      "op": "base64",
+      "detect_conf": 0.92,
+      "output_conf": 0.092614055,
+      "final_conf": 0.092614055,
+      "explain": [
+        "len%4==0",
+        "b64_ratio=1.00",
+        "padding=1",
+        "valid_utf8",
+        "low_lang_fit=0.24",
+        "entropy=4.16"
+      ],
+      "kind": "utf8",
+      "byte_len": 32,
+      "preview": "Uryyb, illkpelcg tbyqra svkgher!",
+      "payload_b64": "VXJ5eWIsIGlsbGtwZWxjZyB0YnlxcmEgc3ZrZ2hlciE=",
+      "payload_truncated": false,
+      "children": [
+        {
+          "id": "node_d2_rot13_8",
+          "depth": 2,
+          "op": "rot13",
+          "detect_conf": 0.76,
+          "output_conf": 0.91367394,
+          "final_conf": 0.89867395,
+          "explain": [
+            "alpha_ratio=0.84",
+            "valid_utf8",
+            "lang_en",
+            "en_bigram=0.17",
+            "entropy=4.16",
+            "depth=2"
+          ],
+          "kind": "utf8",
+          "byte_len": 32,
+          "preview": "Hello, vyyxcrypt golden fixture!",
+          "payload_b64": "SGVsbG8sIHZ5eXhjcnlwdCBnb2xkZW4gZml4dHVyZSE=",
+          "payload_truncated": false,
+          "children": []
+        },
+        {
+          "id": "node_d2_caesar_10",
+          "depth": 2,
+          "op": "caesar",
+          "op_params": {
+            "shift": 24
+          },
+          "detect_conf": 0.72,
+          "output_conf": 0.17025194,
+          "final_conf": 0.15525194,
+          "explain": [
+            "caesar_25_shifts",
+            "valid_utf8",
+            "low_lang_fit=0.31",
+            "entropy=4.16",
+            "depth=2"
+          ],
+          "kind": "utf8",
+          "byte_len": 32,
+          "preview": "Wtaad, knnmrgnei vdastc uxmijgt!",
+          "payload_b64": "V3RhYWQsIGtubm1yZ25laSB2ZGFzdGMgdXhtaWpndCE=",
+          "payload_truncated": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "node_plain",
+      "depth": 1,
+      "op": "plain",
+      "detect_conf": 0.65,
+      "output_conf": 0.129,
+      "final_conf": 0.129,
+      "explain": [
+        "identity_candidate",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 44,
+      "preview": "VXJ5eWIsIGlsbGtwZWxjZyB0YnlxcmEgc3ZrZ2hlciE=",
+      "payload_b64": "VlhKNWVXSXNJR2xzYkd0d1pXeGpaeUIwWW5seGNtRWdjM1pyWjJobGNpRT0=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_base85",
+      "depth": 1,
+      "op": "base85",
+      "detect_conf": 0.89,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "rfc1924_b85_charset",
+        "sym_ratio=0.02",
+        "raw_binary"
+      ],
+      "kind": "binary",
+      "byte_len": 35,
+      "preview": "61 ab 68 08 64 3f 3c da 94 3a 7c 41 b5 c1 a5 65 6f 19 9a 54 9a 34 61 55 2d 1d 06 28 a6 2f b9 f4 ...",
+      "payload_b64": "YatoCGQ/PNqUOnxBtcGlZW8ZmlSaNGFVLR0GKKYvufR32ac=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_base85_z85",
+      "depth": 1,
+      "op": "base85_z85",
+      "detect_conf": 0.81,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "z85_charset",
+        "sym_ratio=0.02",
+        "raw_binary"
+      ],
+      "kind": "binary",
+      "byte_len": 35,
+      "preview": "b3 87 63 c4 b6 15 85 d8 42 5e 88 f3 65 d2 a4 8b bf 0e 4e 20 48 58 5c c3 7d 0b fe 60 56 3d db 50 ...",
+      "payload_b64": "s4djxLYVhdhCXojzZdKki78OTiBIWFzDfQv+YFY921AmA2Q=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_rot13",
+      "depth": 1,
+      "op": "rot13",
+      "detect_conf": 0.76,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "alpha_ratio=0.89",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 44,
+      "preview": "IKW5rJVfVTyfoTgjMJkwMlO0LaykpzRtp3MeM2uypvR=",
+      "payload_b64": "SUtXNXJKVmZWVHlmb1Rnak1Ka3dNbE8wTGF5a3B6UnRwM01lTTJ1eXB2Uj0=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_atbash",
+      "depth": 1,
+      "op": "atbash",
+      "detect_conf": 0.75,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "alpha_ratio=0.89",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 44,
+      "preview": "ECQ5vDRhRTohyTgdADcqAbY0BmocxnVtx3AiA2soxrV=",
+      "payload_b64": "RUNRNXZEUmhSVG9oeVRnZEFEY3FBYlkwQm1vY3huVnR4M0FpQTJzb3hyVj0=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_xor_1byte_0",
+      "depth": 1,
+      "op": "xor_1byte",
+      "op_params": {
+        "key": 2,
+        "key_hex": "0x02"
+      },
+      "detect_conf": 0.7,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "spaceless_xor_candidate",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 44,
+      "preview": "TZH7gUKqKEnq`EvuXUzhX{@2[lnzaoGea1XpX0jnakG?",
+      "payload_b64": "VFpIN2dVS3FLRW5xYEV2dVhVemhYe0AyW2xuemFvR2VhMVhwWDBqbmFrRz8=",
+      "payload_truncated": false,
+      "children": []
+    },
+    {
+      "id": "node_xor_1byte_1",
+      "depth": 1,
+      "op": "xor_1byte",
+      "op_params": {
+        "key": 10,
+        "key_hex": "0x0a"
+      },
+      "detect_conf": 0.7,
+      "output_conf": 0.03283,
+      "final_conf": 0.03283,
+      "explain": [
+        "spaceless_xor_candidate",
+        "valid_utf8",
+        "spaceless_token"
+      ],
+      "kind": "utf8",
+      "byte_len": 44,
+      "preview": "\\R@?o]CyCMfyhM~}P]r`PsH:SdfrigOmi9PxP8bficO7",
+      "payload_b64": "XFJAP29dQ3lDTWZ5aE1+fVBdcmBQc0g6U2RmcmlnT21pOVB4UDhiZmljTzc=",
+      "payload_truncated": false,
+      "children": []
+    }
+  ]
+}
